@@ -12,7 +12,7 @@ data:
   num_workers: 4
 
 model:
-  name: GAT
+  name: DeepGAT
   in_dim_arg: in_channels
   out_dim_arg: out_channels
   kwargs:

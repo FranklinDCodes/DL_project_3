@@ -163,6 +163,8 @@ class DeepGAT(nn.Module):
         self.out_norm = nn.LayerNorm(stream_size)
         self.out_proj = nn.Linear(stream_size, out_size)
 
+        self._init_kwargs = {"in_dim": in_size, "out_dim": out_size, blocks: int = 20, stream_size: int = 256, h_size: int = 512, heads: int = 8, dropout: float = 0.2}
+
     def forward(self, x: torch.Tensor) -> torch.Tensor:
 
         h = self.in_norm(x)
