@@ -1,0 +1,183 @@
+"""
+Config-driven GAT training on PyG's Reddit2.
+
+Usage:
+    python train_gat_reddit2.py --config config.yaml
+
+"""
+
+
+import argparse
+from typing import Any, Dict, List
+
+import torch
+import torch.nn.functional as F
+import yaml
+from torch_geometric.datasets import Reddit2
+from torch_geometric.loader import NeighborLoader
+
+REQUIRED = "???"
+
+
+# ---------------------------------------------------------------------------
+# Config handling
+# ---------------------------------------------------------------------------
+def load_config(path: str) -> Dict[str, Any]:
+    with open(path) as f:
+        cfg = yaml.safe_load(f)
+
+    unset = find_unset(cfg)
+    if unset:
+        raise ValueError(
+            "These config values are still '???' and must be set:\n  " + "\n  ".join(unset)
+        )
+    return cfg
+
+
+def find_unset(node: Any, prefix: str = "") -> List[str]:
+    """Return dotted paths of every value equal to REQUIRED."""
+    if isinstance(node, dict):
+        return [p for k, v in node.items() for p in find_unset(v, f"{prefix}{k}.")]
+    if isinstance(node, list):
+        return [p for i, v in enumerate(node) for p in find_unset(v, f"{prefix}{i}.")]
+    return [prefix.rstrip(".")] if node == REQUIRED else []
+
+
+# ---------------------------------------------------------------------------
+# Builders
+# ---------------------------------------------------------------------------
+def build_loaders(data, cfg: Dict[str, Any]):
+    d = cfg["data"]
+    common = dict(num_neighbors=d["num_neighbors"], batch_size=d["batch_size"])
+    extra = {k: d[k] for k in ("num_workers",) if k in d}  # optional passthroughs
+
+    return (
+        NeighborLoader(data, input_nodes=data.train_mask, shuffle=True, **common, **extra),
+        NeighborLoader(data, input_nodes=data.val_mask, **common, **extra),
+        NeighborLoader(data, input_nodes=data.test_mask, **common, **extra),
+    )
+
+
+def build_model(cfg: Dict[str, Any], in_dim: int, out_dim: int) -> torch.nn.Module:
+    """
+    Resolves `model.name` from torch_geometric.nn.models, injects the dataset's in/out
+    dims under the argument names given in the config, and passes `model.kwargs` as-is.
+    """
+    import torch_geometric.nn.models as pyg_models
+
+    m = cfg["model"]
+    cls = getattr(pyg_models, m["name"])
+    kwargs = dict(m.get("kwargs") or {})
+    kwargs[m["in_dim_arg"]] = in_dim
+    kwargs[m["out_dim_arg"]] = out_dim
+    return cls(**kwargs)
+
+
+def build_optimizer(cfg: Dict[str, Any], model: torch.nn.Module) -> torch.optim.Optimizer:
+    o = cfg["optimizer"]
+    cls = getattr(torch.optim, o["name"])
+    return cls(model.parameters(), **(o.get("kwargs") or {}))
+
+
+def build_scheduler(cfg: Dict[str, Any], optimizer: torch.optim.Optimizer):
+    """Optional. Returns None if `scheduler` is null/absent in the config."""
+    s = cfg.get("scheduler")
+    if not s:
+        return None
+    cls = getattr(torch.optim.lr_scheduler, s["name"])
+    return cls(optimizer, **(s.get("kwargs") or {}))
+
+
+# ---------------------------------------------------------------------------
+# Train / eval
+# ---------------------------------------------------------------------------
+def train(model, loader, optimizer, device):
+    model.train()
+    total_loss, total_examples = 0.0, 0
+
+    for batch in loader:
+        batch = batch.to(device)
+        optimizer.zero_grad()
+
+        # Only the first `batch_size` nodes are the seed nodes; the rest are
+        # sampled neighbors included for message passing.
+        out = model(batch.x, batch.edge_index)[: batch.batch_size]
+        loss = F.cross_entropy(out, batch.y[: batch.batch_size])
+
+        loss.backward()
+        optimizer.step()
+
+        total_loss += float(loss) * batch.batch_size
+        total_examples += batch.batch_size
+
+    return total_loss / total_examples
+
+
+@torch.no_grad()
+def evaluate(model, loader, device):
+    model.eval()
+    correct, total = 0, 0
+
+    for batch in loader:
+        batch = batch.to(device)
+        out = model(batch.x, batch.edge_index)[: batch.batch_size]
+        pred = out.argmax(dim=-1)
+
+        correct += int((pred == batch.y[: batch.batch_size]).sum())
+        total += batch.batch_size
+
+    return correct / total
+
+
+# ---------------------------------------------------------------------------
+# Main
+# ---------------------------------------------------------------------------
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", required=True, help="path to a YAML config")
+    args = parser.parse_args()
+    cfg = load_config(args.config)
+
+    seed = cfg.get("seed")
+    if seed is not None:
+        torch.manual_seed(seed)
+
+    device_cfg = cfg.get("device", "auto")
+    device = torch.device(
+        ("cuda" if torch.cuda.is_available() else "cpu") if device_cfg == "auto" else device_cfg
+    )
+
+    dataset = Reddit2(root=cfg["data"]["root"])
+    data = dataset[0]  # single graph with train_mask / val_mask / test_mask
+    train_loader, val_loader, test_loader = build_loaders(data, cfg)
+
+    model = build_model(cfg, in_dim=dataset.num_features, out_dim=dataset.num_classes).to(device)
+    optimizer = build_optimizer(cfg, model)
+    scheduler = build_scheduler(cfg, optimizer)
+
+    best_val_acc, test_acc_at_best_val = 0.0, 0.0
+    for epoch in range(1, cfg["training"]["num_epochs"] + 1):
+        loss = train(model, train_loader, optimizer, device)
+        val_acc = evaluate(model, val_loader, device)
+
+        if val_acc > best_val_acc:
+            best_val_acc = val_acc
+            test_acc_at_best_val = evaluate(model, test_loader, device)
+
+        lr = optimizer.param_groups[0]["lr"]  # lr used during this epoch
+
+        # Step once per epoch, after the optimizer has stepped for the whole epoch.
+        if scheduler is not None:
+            if isinstance(scheduler, torch.optim.lr_scheduler.ReduceLROnPlateau):
+                scheduler.step(val_acc)  # needs a metric; set mode accordingly in kwargs
+            else:
+                scheduler.step()
+
+        print(
+            f"Epoch {epoch:03d} | lr {lr:.2e} | loss {loss:.4f} | "
+            f"val {val_acc:.4f} | test@best-val {test_acc_at_best_val:.4f}"
+        )
+
+
+if __name__ == "__main__":
+    main()

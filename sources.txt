@@ -1,0 +1,9 @@
+
+General GAT
+chrome-extension://oemmndcbldboiebfnladdacbdfmadadm/https://arxiv.org/pdf/1710.10903
+
+Specific GAT
+chrome-extension://oemmndcbldboiebfnladdacbdfmadadm/https://arxiv.org/pdf/2407.07038
+
+Medium article
+https://medium.com/@farzad.karami/understanding-graph-attention-networks-a-practical-exploration-cf033a8f3d9d
