@@ -163,7 +163,7 @@ class DeepGAT(nn.Module):
         self.out_norm = nn.LayerNorm(stream_size)
         self.out_proj = nn.Linear(stream_size, out_size)
 
-        self._init_kwargs = {"in_dim": in_size, "out_dim": out_size, blocks: int = 20, stream_size: int = 256, h_size: int = 512, heads: int = 8, dropout: float = 0.2}
+        self._init_kwargs = {"in_dim": in_size, "out_dim": out_size, "blocks": blocks, "stream_size": stream_size, "h_size": h_size, "heads": heads, "dropout": dropout}
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
 
@@ -174,4 +174,28 @@ class DeepGAT(nn.Module):
         h = self.out_proj(x)
 
         return h
+
+    def save(self, path, **extra):
+        """Write weights + everything needed to rebuild the model.
+
+        `extra` is stored alongside (the training script passes epoch, val_acc,
+        test_acc and the config). Keep values to plain Python types and tensors.
+        """
+        torch.save(
+            {
+                "class": f"{type(self).__module__}.{type(self).__qualname__}",
+                "init_kwargs": self._init_kwargs,
+                "state_dict": self.state_dict(),
+                **extra,
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path, map_location=None):
+        """Rebuild the model from a checkpoint written by save() and load its weights."""
+        ckpt = torch.load(path, map_location=map_location)
+        model = cls(**ckpt["init_kwargs"])
+        model.load_state_dict(ckpt["state_dict"])
+        return model
     
