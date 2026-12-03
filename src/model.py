@@ -108,7 +108,8 @@ class GATResBlock(nn.Module):
 
         h = self.norm(x)
         h = self.proj_1(h)
-        h = self.gat(h, edge_index)
+        h, att = self.gat(h, edge_index)
+        # add act?
         h = self.proj_2(h)
 
         return x + h
