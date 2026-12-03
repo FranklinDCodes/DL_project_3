@@ -88,6 +88,8 @@ class GATResBlock(nn.Module):
 
     def __init__(self, in_dim: int, h_dim: int, heads: int, dropout: float):
 
+        super().__init__()
+
         self.norm = nn.LayerNorm(in_dim)
 
         self.proj_1 = nn.Linear(in_dim, h_dim)
@@ -153,6 +155,8 @@ class ClimateSentGAT(nn.Module):
 class DeepGAT(nn.Module):
 
     def __init__(self, in_size: int, out_size: int, blocks: int = 20, stream_size: int = 256, h_size: int = 512, heads: int = 8, dropout: float = 0.2):
+
+        super().__init__()
 
         self.in_norm = nn.LayerNorm(in_size)
         self.in_proj = nn.Linear(in_size, stream_size)

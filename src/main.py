@@ -1,28 +1,39 @@
 """
-Config-driven GAT training on PyG's Reddit2.
+Config-driven GAT training on PyG's Reddit2, with run logging and best-model checkpointing.
 
 Usage:
     python train_gat_reddit2.py --config config.yaml
 
+Any value set to "???" in the config is treated as "you must choose this" and the
+script refuses to start until it is filled in. Nothing is defaulted for you.
+
+Each run writes to <output.dir>/<run_name>/:
+    train.log    everything printed to the console
+    config.yaml  the exact config used
+    best.pt      checkpoint from the epoch with the best validation accuracy
 """
-
-
 import argparse
-from typing import Any, Dict, List
+import importlib
+import logging
+import time
+from datetime import datetime
+from pathlib import Path
+from typing import Any, Dict, List, Tuple
 
 import torch
 import torch.nn.functional as F
 import yaml
 from torch_geometric.datasets import Reddit2
 from torch_geometric.loader import NeighborLoader
-import model
+import model as model_module
 
+REQUIRED = "???"
+logger = logging.getLogger("train")
 
 
 # ---------------------------------------------------------------------------
 # Config handling
 # ---------------------------------------------------------------------------
-REQUIRED = "???"
 def load_config(path: str) -> Dict[str, Any]:
     with open(path) as f:
         cfg = yaml.safe_load(f)
@@ -45,6 +56,29 @@ def find_unset(node: Any, prefix: str = "") -> List[str]:
 
 
 # ---------------------------------------------------------------------------
+# Run directory + logging
+# ---------------------------------------------------------------------------
+def setup_run(cfg: Dict[str, Any], cfg_path: str) -> Path:
+    """Create the run directory, attach console + file log handlers, and save the config."""
+    out_dir = cfg["out_dir"]
+    p_cfg_path = Path(cfg_path)
+    run_name = p_cfg_path.parts[-1].replace(p_cfg_path.suffix, "") + "_" + datetime.now().strftime("%Y_%m_%d_%H_%M_%S")
+    run_dir = Path(out_dir) / run_name
+    run_dir.mkdir(parents=True, exist_ok=False)  # refuse to overwrite an existing run
+
+    fmt = logging.Formatter("%(asctime)s | %(levelname)s | %(message)s")
+    logger.setLevel(logging.INFO)
+    logger.handlers.clear()
+    for handler in (logging.StreamHandler(), logging.FileHandler(run_dir / "train.log")):
+        handler.setFormatter(fmt)
+        logger.addHandler(handler)
+
+    with open(run_dir / "config.yaml", "w") as f:
+        yaml.safe_dump(cfg, f, sort_keys=False)
+    return run_dir
+
+
+# ---------------------------------------------------------------------------
 # Builders
 # ---------------------------------------------------------------------------
 def build_loaders(data, cfg: Dict[str, Any]):
@@ -59,14 +93,19 @@ def build_loaders(data, cfg: Dict[str, Any]):
     )
 
 
+def resolve_model_class(name: str):
+    """A bare name is looked up in torch_geometric.nn.models; a dotted path is imported."""
+
+    return getattr(model_module, name)
+
+
 def build_model(cfg: Dict[str, Any], in_dim: int, out_dim: int) -> torch.nn.Module:
     """
-    Resolves `model.name` from torch_geometric.nn.models, injects the dataset's in/out
-    dims under the argument names given in the config, and passes `model.kwargs` as-is.
+    Resolves `model.name`, injects the dataset's in/out dims under the argument names
+    given in the config, and passes `model.kwargs` as-is.
     """
-
     m = cfg["model"]
-    cls = getattr(model, m["name"])
+    cls = resolve_model_class(m["name"])
     kwargs = dict(m.get("kwargs") or {})
     kwargs[m["in_dim_arg"]] = in_dim
     kwargs[m["out_dim_arg"]] = out_dim
@@ -86,6 +125,17 @@ def build_scheduler(cfg: Dict[str, Any], optimizer: torch.optim.Optimizer):
         return None
     cls = getattr(torch.optim.lr_scheduler, s["name"])
     return cls(optimizer, **(s.get("kwargs") or {}))
+
+
+# ---------------------------------------------------------------------------
+# Checkpointing
+# ---------------------------------------------------------------------------
+def save_checkpoint(model: torch.nn.Module, path: Path, **meta) -> None:
+    """Use the model's own save() if it has one, else fall back to a state_dict-only file."""
+    if hasattr(model, "save"):
+        model.save(path, **meta)
+    else:
+        torch.save({"state_dict": model.state_dict(), **meta}, path)
 
 
 # ---------------------------------------------------------------------------
@@ -138,6 +188,10 @@ def main():
     args = parser.parse_args()
     cfg = load_config(args.config)
 
+    run_dir = setup_run(cfg, args.config)
+    best_path = run_dir / "best.pt"
+    logger.info("Run directory: %s", run_dir)
+
     seed = cfg.get("seed")
     if seed is not None:
         torch.manual_seed(seed)
@@ -155,14 +209,31 @@ def main():
     optimizer = build_optimizer(cfg, model)
     scheduler = build_scheduler(cfg, optimizer)
 
-    best_val_acc, test_acc_at_best_val = 0.0, 0.0
-    for epoch in range(1, cfg["training"]["num_epochs"] + 1):
+    n_params = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    logger.info("Device: %s | model: %s | trainable params: %d", device, type(model).__name__, n_params)
+    if not hasattr(model, "save"):
+        logger.warning("Model has no save() method; checkpoints will hold the state_dict only.")
+
+    num_epochs = cfg["training"]["num_epochs"]
+    best_val_acc, test_acc_at_best_val, best_epoch = 0.0, 0.0, 0
+
+    for epoch in range(1, num_epochs + 1):
+        start = time.perf_counter()
         loss = train(model, train_loader, optimizer, device)
         val_acc = evaluate(model, val_loader, device)
 
-        if val_acc > best_val_acc:
-            best_val_acc = val_acc
+        improved = val_acc > best_val_acc
+        if improved:
+            best_val_acc, best_epoch = val_acc, epoch
             test_acc_at_best_val = evaluate(model, test_loader, device)
+            save_checkpoint(
+                model,
+                best_path,
+                epoch=epoch,
+                val_acc=val_acc,
+                test_acc=test_acc_at_best_val,
+                config=cfg,
+            )
 
         lr = optimizer.param_groups[0]["lr"]  # lr used during this epoch
 
@@ -173,10 +244,25 @@ def main():
             else:
                 scheduler.step()
 
-        print(
-            f"Epoch {epoch:03d} | lr {lr:.2e} | loss {loss:.4f} | "
-            f"val {val_acc:.4f} | test@best-val {test_acc_at_best_val:.4f}"
+        logger.info(
+            "Epoch %03d/%03d | lr %.2e | loss %.4f | val %.4f | test@best-val %.4f | %.1fs%s",
+            epoch,
+            num_epochs,
+            lr,
+            loss,
+            val_acc,
+            test_acc_at_best_val,
+            time.perf_counter() - start,
+            " | saved best" if improved else "",
         )
+
+    logger.info(
+        "Done. Best val %.4f at epoch %d (test %.4f). Checkpoint: %s",
+        best_val_acc,
+        best_epoch,
+        test_acc_at_best_val,
+        best_path,
+    )
 
 
 if __name__ == "__main__":
