@@ -104,11 +104,11 @@ class GATResBlock(nn.Module):
         nn.init.xavier_uniform_(self.proj_1.weight)
         nn.init.xavier_uniform_(self.proj_2.weight)
 
-    def forward(self, x: torch.Tensor):
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
 
         h = self.norm(x)
         h = self.proj_1(h)
-        h = self.gat(h)
+        h = self.gat(h, edge_index)
         h = self.proj_2(h)
 
         return x + h
@@ -169,11 +169,11 @@ class DeepGAT(nn.Module):
 
         self._init_kwargs = {"in_dim": in_size, "out_dim": out_size, "blocks": blocks, "stream_size": stream_size, "h_size": h_size, "heads": heads, "dropout": dropout}
 
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
 
         h = self.in_norm(x)
         h = self.in_proj(x)
-        h = self.blocks(x)
+        h = self.blocks(x, edge_index)
         h = self.out_norm(x)
         h = self.out_proj(x)
 
