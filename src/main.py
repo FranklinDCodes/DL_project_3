@@ -203,9 +203,11 @@ def main():
 
     dataset = Reddit2(root=cfg["data"]["root"])
     data = dataset[0]  # single graph with train_mask / val_mask / test_mask
+    logger.info("Dataset info: %s", data)
     train_loader, val_loader, test_loader = build_loaders(data, cfg)
 
     model = build_model(cfg, in_dim=dataset.num_features, out_dim=dataset.num_classes).to(device)
+    model.to(device)
     optimizer = build_optimizer(cfg, model)
     scheduler = build_scheduler(cfg, optimizer)
 

@@ -143,7 +143,7 @@ class ClimateSentGAT(nn.Module):
 
     def forward(self, x: torch.Tensor, edge_index: torch.Tensor, return_attention: bool = False):
 
-        h, alpha1 = self.gat1(h, edge_index)
+        h, alpha1 = self.gat1(x, edge_index)
         h, alpha2 = self.gat2(h, edge_index)
 
         logits = self.classifier(torch.cat([h, x], dim=-1))  # raw logits; use F.cross_entropy
@@ -162,7 +162,7 @@ class DeepGAT(nn.Module):
         self.in_proj = nn.Linear(in_size, stream_size)
         nn.init.xavier_uniform_(self.in_proj.weight)
 
-        self.blocks = nn.Sequential(*[GATResBlock(stream_size, h_size, heads, dropout) for i in range(blocks)])
+        self.blocks = nn.ModuleList([GATResBlock(stream_size, h_size, heads, dropout) for i in range(blocks)])
 
         self.out_norm = nn.LayerNorm(stream_size)
         self.out_proj = nn.Linear(stream_size, out_size)
@@ -172,10 +172,11 @@ class DeepGAT(nn.Module):
     def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
 
         h = self.in_norm(x)
-        h = self.in_proj(x)
-        h = self.blocks(x, edge_index)
-        h = self.out_norm(x)
-        h = self.out_proj(x)
+        h = self.in_proj(h)
+        for block in self.blocks:
+            h = block(h, edge_index)
+        h = self.out_norm(h)
+        h = self.out_proj(h)
 
         return h
 
