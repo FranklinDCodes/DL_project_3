@@ -96,7 +96,7 @@ class GATResBlock(nn.Module):
 
         self.gat = GATLayer(h_dim, h_dim, heads, dropout)
 
-        self.proj_2 = nn.Linear(h_dim, in_dim)
+        self.proj_2 = nn.Linear(h_dim * heads, in_dim)
 
         self.reset_parameters()
 

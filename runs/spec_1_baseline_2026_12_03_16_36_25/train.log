@@ -1,0 +1,3 @@
+2026-12-03 16:36:25,156 | INFO | Run directory: runs/spec_1_baseline_2026_12_03_16_36_25
+2026-12-03 16:36:26,130 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-03 16:36:29,461 | INFO | Device: cuda | model: DeepGAT | trainable params: 55324381

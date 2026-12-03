@@ -1,10 +1,10 @@
 seed: 42
-device: cuda:0
+device: auto
 data:
   root: ./reddit2
   batch_size: 64
   num_neighbors:
-  - -1
+  - 32
   - 16
   num_workers: 4
 out_dir: ./runs
