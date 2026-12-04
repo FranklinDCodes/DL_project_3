@@ -12,3 +12,13 @@
 2026-12-03 21:18:42,055 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 1.4691 | val 0.6767 | test@best-val 0.6718 | 1863.3s | saved best
 2026-12-03 21:46:17,096 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 1.4711 | val 0.6275 | test@best-val 0.6718 | 1655.0s
 2026-12-03 22:13:49,509 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 1.3643 | val 0.6654 | test@best-val 0.6718 | 1652.4s
+2026-12-03 22:44:42,416 | INFO | Epoch 012/020 | lr 4.28e-04 | loss 1.2122 | val 0.6934 | test@best-val 0.6896 | 1852.9s | saved best
+2026-12-03 23:12:17,495 | INFO | Epoch 013/020 | lr 3.52e-04 | loss 1.3103 | val 0.6764 | test@best-val 0.6896 | 1655.1s
+2026-12-03 23:43:30,072 | INFO | Epoch 014/020 | lr 2.80e-04 | loss 1.1286 | val 0.6976 | test@best-val 0.6988 | 1872.6s | saved best
+2026-12-04 00:14:45,686 | INFO | Epoch 015/020 | lr 2.14e-04 | loss 1.0787 | val 0.6999 | test@best-val 0.6955 | 1875.6s | saved best
+2026-12-04 00:46:00,898 | INFO | Epoch 016/020 | lr 1.55e-04 | loss 1.0566 | val 0.7105 | test@best-val 0.7076 | 1875.2s | saved best
+2026-12-04 01:17:13,681 | INFO | Epoch 017/020 | lr 1.05e-04 | loss 1.0207 | val 0.7248 | test@best-val 0.7259 | 1872.8s | saved best
+2026-12-04 01:44:46,507 | INFO | Epoch 018/020 | lr 6.40e-05 | loss 0.9929 | val 0.7096 | test@best-val 0.7259 | 1652.8s
+2026-12-04 02:12:22,545 | INFO | Epoch 019/020 | lr 3.42e-05 | loss 0.9822 | val 0.7130 | test@best-val 0.7259 | 1656.0s
+2026-12-04 02:39:58,198 | INFO | Epoch 020/020 | lr 1.61e-05 | loss 0.9712 | val 0.7192 | test@best-val 0.7259 | 1655.7s
+2026-12-04 02:39:58,200 | INFO | Done. Best val 0.7248 at epoch 17 (test 0.7259). Checkpoint: runs/spec_1_baseline_2026_12_03_16_54_19/best.pt
