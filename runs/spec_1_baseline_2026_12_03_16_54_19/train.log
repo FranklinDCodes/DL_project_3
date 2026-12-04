@@ -1,0 +1,14 @@
+2026-12-03 16:54:19,566 | INFO | Run directory: runs/spec_1_baseline_2026_12_03_16_54_19
+2026-12-03 16:54:20,318 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-03 16:54:23,049 | INFO | Device: cuda | model: DeepGAT | trainable params: 55324381
+2026-12-03 17:25:40,231 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 2.4730 | val 0.5033 | test@best-val 0.4997 | 1877.2s | saved best
+2026-12-03 17:53:09,841 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 2.0303 | val 0.4813 | test@best-val 0.4997 | 1649.6s
+2026-12-03 18:20:39,361 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 2.5265 | val 0.3160 | test@best-val 0.4997 | 1649.5s
+2026-12-03 18:51:24,615 | INFO | Epoch 004/020 | lr 9.46e-04 | loss 2.0195 | val 0.5535 | test@best-val 0.5548 | 1845.3s | saved best
+2026-12-03 19:22:15,872 | INFO | Epoch 005/020 | lr 9.05e-04 | loss 1.7733 | val 0.5657 | test@best-val 0.5620 | 1851.3s | saved best
+2026-12-03 19:49:33,549 | INFO | Epoch 006/020 | lr 8.55e-04 | loss 1.7212 | val 0.2003 | test@best-val 0.5620 | 1637.7s
+2026-12-03 20:20:24,229 | INFO | Epoch 007/020 | lr 7.96e-04 | loss 1.5583 | val 0.6206 | test@best-val 0.6145 | 1850.7s | saved best
+2026-12-03 20:47:38,718 | INFO | Epoch 008/020 | lr 7.30e-04 | loss 1.6798 | val 0.5735 | test@best-val 0.6145 | 1634.5s
+2026-12-03 21:18:42,055 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 1.4691 | val 0.6767 | test@best-val 0.6718 | 1863.3s | saved best
+2026-12-03 21:46:17,096 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 1.4711 | val 0.6275 | test@best-val 0.6718 | 1655.0s
+2026-12-03 22:13:49,509 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 1.3643 | val 0.6654 | test@best-val 0.6718 | 1652.4s

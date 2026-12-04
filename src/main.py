@@ -157,7 +157,7 @@ def train(model, loader, optimizer, device):
         loss.backward()
         optimizer.step()
 
-        total_loss += float(loss) * batch.batch_size
+        total_loss += float(loss.detach().cpu().item()) * batch.batch_size
         total_examples += batch.batch_size
 
     return total_loss / total_examples

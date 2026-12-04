@@ -1,14 +1,13 @@
 seed: 42
 device: auto
-
 data:
   root: ./reddit2
   batch_size: 64
-  num_neighbors: [32, 16]
+  num_neighbors:
+  - 32
+  - 16
   num_workers: 4
-
 out_dir: ./runs
-
 model:
   name: DeepGAT
   in_dim_arg: in_size
@@ -19,18 +18,14 @@ model:
     h_size: 512
     heads: 4
     dropout: 0.2
-
 optimizer:
   name: AdamW
   kwargs:
     lr: 0.001
-    # weight_decay
-
-scheduler: 
+scheduler:
   name: CosineAnnealingLR
   kwargs:
     T_max: 20
-    eta_min: 0.00001
-
+    eta_min: 1.0e-05
 training:
   num_epochs: 20
