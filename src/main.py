@@ -204,9 +204,16 @@ def main():
     dataset = Reddit2(root=cfg["data"]["root"])
     data = dataset[0]  # single graph with train_mask / val_mask / test_mask
     logger.info("Dataset info: %s", data)
+
+    # Accuracy of guessing uniformly at random. Assumes balanced classes; with
+    # imbalanced classes, always predicting the majority class can beat this.
+    num_classes = dataset.num_classes
+    chance_acc = 1.0 / num_classes
+    logger.info("Classes: %d | random-chance accuracy: %.4f", num_classes, chance_acc)
+
     train_loader, val_loader, test_loader = build_loaders(data, cfg)
 
-    model = build_model(cfg, in_dim=dataset.num_features, out_dim=dataset.num_classes).to(device)
+    model = build_model(cfg, in_dim=dataset.num_features, out_dim=num_classes).to(device)
     model.to(device)
     optimizer = build_optimizer(cfg, model)
     scheduler = build_scheduler(cfg, optimizer)
@@ -247,20 +254,22 @@ def main():
                 scheduler.step()
 
         logger.info(
-            "Epoch %03d/%03d | lr %.2e | loss %.4f | val %.4f | test@best-val %.4f | %.1fs%s",
+            "Epoch %03d/%03d | lr %.2e | loss %.4f | val %.4f (chance %.4f) | test@best-val %.4f | %.1fs%s",
             epoch,
             num_epochs,
             lr,
             loss,
             val_acc,
+            chance_acc,
             test_acc_at_best_val,
             time.perf_counter() - start,
             " | saved best" if improved else "",
         )
 
     logger.info(
-        "Done. Best val %.4f at epoch %d (test %.4f). Checkpoint: %s",
+        "Done. Best val %.4f (chance %.4f) at epoch %d (test %.4f). Checkpoint: %s",
         best_val_acc,
+        chance_acc,
         best_epoch,
         test_acc_at_best_val,
         best_path,
