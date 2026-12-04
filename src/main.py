@@ -203,6 +203,13 @@ def main():
 
     dataset = Reddit2(root=cfg["data"]["root"])
     data = dataset[0]  # single graph with train_mask / val_mask / test_mask
+
+    # normalize dataset
+    if cfg.get("norm", True):
+        mean = data.x[data.train_mask].mean()
+        std = data.x[data.train_mask].std()
+        data.x = (data.x - mean) / std
+
     logger.info("Dataset info: %s", data)
 
     # Accuracy of guessing uniformly at random. Assumes balanced classes; with

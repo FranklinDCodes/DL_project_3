@@ -1,5 +1,7 @@
+note: added norm, more dropout
 seed: 42
 device: auto
+norm: true
 data:
   root: ./reddit2
   batch_size: 64
@@ -25,7 +27,7 @@ optimizer:
 scheduler:
   name: CosineAnnealingLR
   kwargs:
-    T_max: 5
+    T_max: 20
     eta_min: 1.0e-05
 training:
-  num_epochs: 5
+  num_epochs: 20
