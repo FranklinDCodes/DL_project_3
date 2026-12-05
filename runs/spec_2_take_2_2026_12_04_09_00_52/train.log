@@ -21,3 +21,5 @@
 2026-12-04 17:02:43,769 | INFO | Epoch 017/020 | lr 1.05e-04 | loss 1.6398 | val 0.5053 (chance 0.0244) | test@best-val 0.5622 | 1628.0s
 2026-12-04 17:33:36,880 | INFO | Epoch 018/020 | lr 6.40e-05 | loss 1.6052 | val 0.5739 (chance 0.0244) | test@best-val 0.5697 | 1853.1s | saved best
 2026-12-04 18:00:43,733 | INFO | Epoch 019/020 | lr 3.42e-05 | loss 1.5773 | val 0.5711 (chance 0.0244) | test@best-val 0.5697 | 1626.9s
+2026-12-04 18:31:36,924 | INFO | Epoch 020/020 | lr 1.61e-05 | loss 1.5659 | val 0.5754 (chance 0.0244) | test@best-val 0.5727 | 1853.2s | saved best
+2026-12-04 18:31:36,925 | INFO | Done. Best val 0.5754 (chance 0.0244) at epoch 20 (test 0.5727). Checkpoint: runs/spec_2_take_2_2026_12_04_09_00_52/best.pt

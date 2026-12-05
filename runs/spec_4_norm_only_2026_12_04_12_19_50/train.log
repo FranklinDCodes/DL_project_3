@@ -13,3 +13,7 @@
 2026-12-04 16:45:03,602 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 1.5965 | val 0.4613 (chance 0.0244) | test@best-val 0.5973 | 1643.9s
 2026-12-04 17:16:04,668 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 1.7265 | val 0.6239 (chance 0.0244) | test@best-val 0.6199 | 1861.1s | saved best
 2026-12-04 17:43:30,983 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 1.4907 | val 0.6139 (chance 0.0244) | test@best-val 0.6199 | 1646.3s
+2026-12-04 18:10:45,667 | INFO | Epoch 012/020 | lr 4.28e-04 | loss 1.4025 | val 0.6159 (chance 0.0244) | test@best-val 0.6199 | 1634.7s
+2026-12-04 18:41:37,976 | INFO | Epoch 013/020 | lr 3.52e-04 | loss 1.3541 | val 0.6993 (chance 0.0244) | test@best-val 0.6936 | 1852.3s | saved best
+2026-12-04 19:12:34,661 | INFO | Epoch 014/020 | lr 2.80e-04 | loss 1.3577 | val 0.7041 (chance 0.0244) | test@best-val 0.7021 | 1856.7s | saved best
+2026-12-04 19:43:41,190 | INFO | Epoch 015/020 | lr 2.14e-04 | loss 1.2369 | val 0.7137 (chance 0.0244) | test@best-val 0.7089 | 1866.5s | saved best

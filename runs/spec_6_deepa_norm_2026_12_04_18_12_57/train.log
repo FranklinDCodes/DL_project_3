@@ -1,0 +1,7 @@
+2026-12-04 18:12:57,601 | INFO | Run directory: runs/spec_6_deepa_norm_2026_12_04_18_12_57
+2026-12-04 18:13:01,754 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-04 18:13:01,769 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-04 18:13:07,494 | INFO | Device: cuda | model: DeepGAT | trainable params: 34624733
+2026-12-04 18:40:36,057 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 0.4312 | val 0.9024 (chance 0.0244) | test@best-val 0.9032 | 1648.6s | saved best
+2026-12-04 19:07:59,780 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 0.4828 | val 0.9041 (chance 0.0244) | test@best-val 0.9007 | 1643.7s | saved best
+2026-12-04 19:35:14,010 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 0.4455 | val 0.9161 (chance 0.0244) | test@best-val 0.9146 | 1634.2s | saved best
