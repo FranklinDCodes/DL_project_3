@@ -205,9 +205,13 @@ def main():
     data = dataset[0]  # single graph with train_mask / val_mask / test_mask
 
     # normalize dataset
-    if cfg.get("norm", True):
+    if cfg.get("norm", False):
         mean = data.x[data.train_mask].mean()
         std = data.x[data.train_mask].std()
+        data.x = (data.x - mean) / std
+    elif cfg.get("norm_by_feature", False):
+        mean = data.x[data.train_mask].mean(dim=0)
+        std = data.x[data.train_mask].std(dim=0)
         data.x = (data.x - mean) / std
 
     logger.info("Dataset info: %s", data)
