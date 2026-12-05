@@ -1,0 +1,29 @@
+out_dir: runs
+seed: 0
+device: auto
+amp: true                # bfloat16 autocast; GraphPFN is memory-heavy
+norm_by_feature: true    # standardize with training-node statistics
+
+data:
+  root: data/Reddit2
+  num_neighbors: [10, 5] # keep subgraphs small; GraphPFN needs far more memory than a GAT
+  batch_size: 256
+  num_workers: 4
+  pca_dim: 64            # null keeps all 602 features; graphpfn's docs suggest 64
+
+model:
+  checkpoint: null       # null = graphpfn's default pretrained checkpoint
+  n_members: 1           # ensemble members per forward pass
+
+context_fraction: null   # null = |train| / (|train| + |test|)
+
+optimizer:
+  name: AdamW
+  kwargs:
+    lr: ???              # graphpfn's own tuning searches 5e-6 to 5e-4
+    weight_decay: 0.0
+
+scheduler: null
+
+training:
+  num_epochs: ???

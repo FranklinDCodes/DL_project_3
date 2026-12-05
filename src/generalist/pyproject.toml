@@ -1,0 +1,21 @@
+[project]
+name = "graphpfn-baseline"
+version = "0.1.0"
+requires-python = ">=3.10,<3.13"    # check which Python versions DGL publishes wheels for
+dependencies = [
+  "torch==2.4.*",
+  "dgl",                 # uv.lock records the exact version
+  "graphpfn",
+  "torch-geometric",     # for Reddit2 and GraphDataset.from_pyg
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu118" }
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[tool.uv]
+find-links = ["https://data.dgl.ai/wheels/torch-2.4/cu118/repo.html"]
