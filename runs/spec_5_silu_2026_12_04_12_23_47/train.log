@@ -1,0 +1,15 @@
+2026-12-04 12:23:47,016 | INFO | Run directory: runs/spec_5_silu_2026_12_04_12_23_47
+2026-12-04 12:23:47,603 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-04 12:23:47,666 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-04 12:23:50,741 | INFO | Device: cuda | model: DeepGAT | trainable params: 55324381
+2026-12-04 12:55:54,535 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 2.4722 | val 0.4128 (chance 0.0244) | test@best-val 0.4064 | 1923.8s | saved best
+2026-12-04 13:27:55,852 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 2.1210 | val 0.4301 (chance 0.0244) | test@best-val 0.4311 | 1921.3s | saved best
+2026-12-04 13:59:53,746 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 1.8712 | val 0.5519 (chance 0.0244) | test@best-val 0.5482 | 1917.9s | saved best
+2026-12-04 14:31:53,364 | INFO | Epoch 004/020 | lr 9.46e-04 | loss 1.7352 | val 0.5895 (chance 0.0244) | test@best-val 0.5864 | 1919.6s | saved best
+2026-12-04 15:00:16,124 | INFO | Epoch 005/020 | lr 9.05e-04 | loss 1.8686 | val 0.3323 (chance 0.0244) | test@best-val 0.5864 | 1702.8s
+2026-12-04 15:28:32,587 | INFO | Epoch 006/020 | lr 8.55e-04 | loss 2.3063 | val 0.4548 (chance 0.0244) | test@best-val 0.5864 | 1696.5s
+2026-12-04 15:56:53,601 | INFO | Epoch 007/020 | lr 7.96e-04 | loss 1.9515 | val 0.5440 (chance 0.0244) | test@best-val 0.5864 | 1701.0s
+2026-12-04 16:24:56,306 | INFO | Epoch 008/020 | lr 7.30e-04 | loss 1.7844 | val 0.5813 (chance 0.0244) | test@best-val 0.5864 | 1682.7s
+2026-12-04 16:56:56,418 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 1.6152 | val 0.6078 (chance 0.0244) | test@best-val 0.6049 | 1920.1s | saved best
+2026-12-04 17:29:12,002 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 1.4496 | val 0.6534 (chance 0.0244) | test@best-val 0.6484 | 1935.6s | saved best
+2026-12-04 18:02:02,534 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 1.3770 | val 0.6753 (chance 0.0244) | test@best-val 0.6720 | 1970.5s | saved best

@@ -1,0 +1,16 @@
+2026-12-04 12:34:14,473 | INFO | Run directory: runs/spec_3_deepa_2026_12_04_12_34_14
+2026-12-04 12:34:15,596 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-04 12:34:15,611 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-04 12:34:18,555 | INFO | Device: cuda | model: DeepGAT | trainable params: 34624733
+2026-12-04 13:01:51,509 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 1.3723 | val 0.6907 (chance 0.0244) | test@best-val 0.6870 | 1653.0s | saved best
+2026-12-04 13:26:02,953 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 1.6698 | val 0.4646 (chance 0.0244) | test@best-val 0.6870 | 1451.4s
+2026-12-04 13:50:15,378 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 1.7530 | val 0.6157 (chance 0.0244) | test@best-val 0.6870 | 1452.4s
+2026-12-04 14:14:18,462 | INFO | Epoch 004/020 | lr 9.46e-04 | loss 1.3903 | val 0.6352 (chance 0.0244) | test@best-val 0.6870 | 1443.1s
+2026-12-04 14:41:48,025 | INFO | Epoch 005/020 | lr 9.05e-04 | loss 1.4676 | val 0.6974 (chance 0.0244) | test@best-val 0.6935 | 1649.6s | saved best
+2026-12-04 15:09:21,166 | INFO | Epoch 006/020 | lr 8.55e-04 | loss 1.1831 | val 0.7397 (chance 0.0244) | test@best-val 0.7371 | 1653.1s | saved best
+2026-12-04 15:33:38,771 | INFO | Epoch 007/020 | lr 7.96e-04 | loss 0.9922 | val 0.5836 (chance 0.0244) | test@best-val 0.7371 | 1457.6s
+2026-12-04 16:01:22,128 | INFO | Epoch 008/020 | lr 7.30e-04 | loss 1.1730 | val 0.7774 (chance 0.0244) | test@best-val 0.7727 | 1663.4s | saved best
+2026-12-04 16:25:33,050 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 0.9238 | val 0.3226 (chance 0.0244) | test@best-val 0.7727 | 1450.9s
+2026-12-04 16:49:36,180 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 0.9303 | val 0.6674 (chance 0.0244) | test@best-val 0.7727 | 1443.1s
+2026-12-04 17:16:51,766 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 0.8902 | val 0.8082 (chance 0.0244) | test@best-val 0.8062 | 1635.6s | saved best
+2026-12-04 17:44:15,832 | INFO | Epoch 012/020 | lr 4.28e-04 | loss 0.8866 | val 0.8145 (chance 0.0244) | test@best-val 0.8132 | 1644.1s | saved best
