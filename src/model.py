@@ -121,6 +121,42 @@ class GATResBlock(nn.Module):
 
         return x + h
 
+class GATResBlock2(nn.Module):
+
+    # no initial projection
+
+    def __init__(self, in_dim: int, h_dim: int, heads: int, dropout: float, act: str | None = None):
+
+        super().__init__()
+
+        self.norm = nn.LayerNorm(in_dim)
+
+        self.gat = GATLayer(in_dim, h_dim, heads, dropout)
+
+        # build activation function
+        if act:
+            self.act = getattr(torch.nn, act)()
+        else:
+            self.act = None
+
+        self.proj_out = nn.Linear(h_dim * heads, in_dim)
+
+        self.reset_parameters()
+
+    def reset_parameters(self):
+        nn.init.xavier_uniform_(self.proj_out.weight)
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
+
+        h = self.norm(x)
+        h, att = self.gat(h, edge_index)
+        if self.act:
+            h = self.act(h)
+        h = self.proj_out(h)
+
+        return x + h
+
+
 class ClimateSentGAT(nn.Module):
     """
     Two attention layers (8 heads x 64 channels, then 64) + fusion with the raw node
@@ -171,6 +207,59 @@ class DeepGAT(nn.Module):
         nn.init.xavier_uniform_(self.in_proj.weight)
 
         self.blocks = nn.ModuleList([GATResBlock(stream_size, h_size, heads, dropout, act) for i in range(blocks)])
+
+        self.out_norm = nn.LayerNorm(stream_size)
+        self.out_proj = nn.Linear(stream_size, out_size)
+
+        self._init_kwargs = {"in_dim": in_size, "out_dim": out_size, "blocks": blocks, "stream_size": stream_size, "h_size": h_size, "heads": heads, "dropout": dropout, "act": act}
+
+    def forward(self, x: torch.Tensor, edge_index: torch.Tensor) -> torch.Tensor:
+
+        h = self.in_norm(x)
+        h = self.in_proj(h)
+        for block in self.blocks:
+            h = block(h, edge_index)
+        h = self.out_norm(h)
+        h = self.out_proj(h)
+
+        return h
+
+    def save(self, path, **extra):
+        """Write weights + everything needed to rebuild the model.
+
+        `extra` is stored alongside (the training script passes epoch, val_acc,
+        test_acc and the config). Keep values to plain Python types and tensors.
+        """
+        torch.save(
+            {
+                "class": f"{type(self).__module__}.{type(self).__qualname__}",
+                "init_kwargs": self._init_kwargs,
+                "state_dict": self.state_dict(),
+                **extra,
+            },
+            path,
+        )
+
+    @classmethod
+    def load(cls, path, map_location=None):
+        """Rebuild the model from a checkpoint written by save() and load its weights."""
+        ckpt = torch.load(path, map_location=map_location)
+        model = cls(**ckpt["init_kwargs"])
+        model.load_state_dict(ckpt["state_dict"])
+        return model
+    
+
+class DeepGAT2(nn.Module):
+
+    def __init__(self, in_size: int, out_size: int, blocks: int = 20, stream_size: int = 256, h_size: int = 512, heads: int = 8, dropout: float = 0.2, act: str | None = None):
+
+        super().__init__()
+
+        self.in_norm = nn.LayerNorm(in_size)
+        self.in_proj = nn.Linear(in_size, stream_size)
+        nn.init.xavier_uniform_(self.in_proj.weight)
+
+        self.blocks = nn.ModuleList([GATResBlock2(stream_size, h_size, heads, dropout, act) for i in range(blocks)])
 
         self.out_norm = nn.LayerNorm(stream_size)
         self.out_proj = nn.Linear(stream_size, out_size)
