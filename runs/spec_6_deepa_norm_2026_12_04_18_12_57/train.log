@@ -5,3 +5,21 @@
 2026-12-04 18:40:36,057 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 0.4312 | val 0.9024 (chance 0.0244) | test@best-val 0.9032 | 1648.6s | saved best
 2026-12-04 19:07:59,780 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 0.4828 | val 0.9041 (chance 0.0244) | test@best-val 0.9007 | 1643.7s | saved best
 2026-12-04 19:35:14,010 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 0.4455 | val 0.9161 (chance 0.0244) | test@best-val 0.9146 | 1634.2s | saved best
+2026-12-04 19:59:14,171 | INFO | Epoch 004/020 | lr 9.46e-04 | loss 0.4497 | val 0.9139 (chance 0.0244) | test@best-val 0.9146 | 1440.2s
+2026-12-04 20:26:33,072 | INFO | Epoch 005/020 | lr 9.05e-04 | loss 0.3958 | val 0.9229 (chance 0.0244) | test@best-val 0.9237 | 1638.9s | saved best
+2026-12-04 20:50:27,913 | INFO | Epoch 006/020 | lr 8.55e-04 | loss 0.5379 | val 0.9049 (chance 0.0244) | test@best-val 0.9237 | 1434.8s
+2026-12-04 21:15:31,560 | INFO | Epoch 007/020 | lr 7.96e-04 | loss 0.4784 | val 0.9049 (chance 0.0244) | test@best-val 0.9237 | 1503.6s
+2026-12-04 21:39:52,050 | INFO | Epoch 008/020 | lr 7.30e-04 | loss 0.4569 | val 0.9063 (chance 0.0244) | test@best-val 0.9237 | 1460.5s
+2026-12-04 22:04:49,011 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 0.4425 | val 0.9196 (chance 0.0244) | test@best-val 0.9237 | 1497.0s
+2026-12-04 22:32:55,583 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 0.4101 | val 0.9242 (chance 0.0244) | test@best-val 0.9229 | 1686.6s | saved best
+2026-12-04 22:57:44,956 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 0.4195 | val 0.9204 (chance 0.0244) | test@best-val 0.9229 | 1489.4s
+2026-12-04 23:22:29,153 | INFO | Epoch 012/020 | lr 4.28e-04 | loss 0.4030 | val 0.9212 (chance 0.0244) | test@best-val 0.9229 | 1484.2s
+2026-12-04 23:47:45,331 | INFO | Epoch 013/020 | lr 3.52e-04 | loss 0.3946 | val 0.9221 (chance 0.0244) | test@best-val 0.9229 | 1516.2s
+2026-12-05 00:12:53,356 | INFO | Epoch 014/020 | lr 2.80e-04 | loss 0.3810 | val 0.9225 (chance 0.0244) | test@best-val 0.9229 | 1508.0s
+2026-12-05 00:41:55,367 | INFO | Epoch 015/020 | lr 2.14e-04 | loss 0.3706 | val 0.9277 (chance 0.0244) | test@best-val 0.9261 | 1742.0s | saved best
+2026-12-05 01:10:52,647 | INFO | Epoch 016/020 | lr 1.55e-04 | loss 0.3579 | val 0.9291 (chance 0.0244) | test@best-val 0.9280 | 1737.3s | saved best
+2026-12-05 01:36:14,333 | INFO | Epoch 017/020 | lr 1.05e-04 | loss 0.3549 | val 0.9270 (chance 0.0244) | test@best-val 0.9280 | 1521.7s
+2026-12-05 02:01:28,447 | INFO | Epoch 018/020 | lr 6.40e-05 | loss 0.3489 | val 0.9287 (chance 0.0244) | test@best-val 0.9280 | 1514.1s
+2026-12-05 02:29:58,605 | INFO | Epoch 019/020 | lr 3.42e-05 | loss 0.3477 | val 0.9300 (chance 0.0244) | test@best-val 0.9291 | 1710.2s | saved best
+2026-12-05 02:54:39,293 | INFO | Epoch 020/020 | lr 1.61e-05 | loss 0.3452 | val 0.9297 (chance 0.0244) | test@best-val 0.9291 | 1480.7s
+2026-12-05 02:54:39,297 | INFO | Done. Best val 0.9300 (chance 0.0244) at epoch 19 (test 0.9291). Checkpoint: runs/spec_6_deepa_norm_2026_12_04_18_12_57/best.pt

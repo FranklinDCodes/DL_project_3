@@ -1,0 +1,25 @@
+2026-12-04 22:14:04,952 | INFO | Run directory: runs/spec_8_gat_2_2026_12_04_22_14_04
+2026-12-04 22:14:06,607 | INFO | Dataset info: Data(x=[232965, 602], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-04 22:14:06,610 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-04 22:14:08,791 | INFO | Device: cuda | model: DeepGAT2 | trainable params: 19885533
+2026-12-04 22:38:41,449 | INFO | Epoch 001/020 | lr 1.00e-03 | loss 0.3478 | val 0.9406 (chance 0.0244) | test@best-val 0.9401 | 1472.7s | saved best
+2026-12-04 23:00:17,448 | INFO | Epoch 002/020 | lr 9.94e-04 | loss 0.2841 | val 0.9390 (chance 0.0244) | test@best-val 0.9401 | 1296.0s
+2026-12-04 23:21:53,931 | INFO | Epoch 003/020 | lr 9.76e-04 | loss 0.2714 | val 0.9365 (chance 0.0244) | test@best-val 0.9401 | 1296.5s
+2026-12-04 23:43:30,153 | INFO | Epoch 004/020 | lr 9.46e-04 | loss 0.2692 | val 0.9385 (chance 0.0244) | test@best-val 0.9401 | 1296.2s
+2026-12-05 00:05:11,752 | INFO | Epoch 005/020 | lr 9.05e-04 | loss 0.2682 | val 0.9354 (chance 0.0244) | test@best-val 0.9401 | 1301.6s
+2026-12-05 00:26:44,371 | INFO | Epoch 006/020 | lr 8.55e-04 | loss 0.2626 | val 0.9403 (chance 0.0244) | test@best-val 0.9401 | 1292.6s
+2026-12-05 00:51:09,077 | INFO | Epoch 007/020 | lr 7.96e-04 | loss 0.2549 | val 0.9417 (chance 0.0244) | test@best-val 0.9423 | 1464.7s | saved best
+2026-12-05 01:12:44,726 | INFO | Epoch 008/020 | lr 7.30e-04 | loss 0.2492 | val 0.9392 (chance 0.0244) | test@best-val 0.9423 | 1295.6s
+2026-12-05 01:34:18,352 | INFO | Epoch 009/020 | lr 6.58e-04 | loss 0.2431 | val 0.9384 (chance 0.0244) | test@best-val 0.9423 | 1293.6s
+2026-12-05 01:58:40,319 | INFO | Epoch 010/020 | lr 5.82e-04 | loss 0.2384 | val 0.9424 (chance 0.0244) | test@best-val 0.9419 | 1462.0s | saved best
+2026-12-05 02:20:12,854 | INFO | Epoch 011/020 | lr 5.05e-04 | loss 0.2322 | val 0.9413 (chance 0.0244) | test@best-val 0.9419 | 1292.5s
+2026-12-05 02:41:46,855 | INFO | Epoch 012/020 | lr 4.28e-04 | loss 0.2296 | val 0.9405 (chance 0.0244) | test@best-val 0.9419 | 1294.0s
+2026-12-05 03:06:11,042 | INFO | Epoch 013/020 | lr 3.52e-04 | loss 0.2234 | val 0.9438 (chance 0.0244) | test@best-val 0.9455 | 1464.2s | saved best
+2026-12-05 03:27:41,989 | INFO | Epoch 014/020 | lr 2.80e-04 | loss 0.2179 | val 0.9430 (chance 0.0244) | test@best-val 0.9455 | 1290.9s
+2026-12-05 03:52:05,513 | INFO | Epoch 015/020 | lr 2.14e-04 | loss 0.2141 | val 0.9458 (chance 0.0244) | test@best-val 0.9467 | 1463.5s | saved best
+2026-12-05 04:16:29,833 | INFO | Epoch 016/020 | lr 1.55e-04 | loss 0.2097 | val 0.9462 (chance 0.0244) | test@best-val 0.9460 | 1464.3s | saved best
+2026-12-05 04:38:02,085 | INFO | Epoch 017/020 | lr 1.05e-04 | loss 0.2046 | val 0.9460 (chance 0.0244) | test@best-val 0.9460 | 1292.3s
+2026-12-05 04:59:34,203 | INFO | Epoch 018/020 | lr 6.40e-05 | loss 0.2016 | val 0.9462 (chance 0.0244) | test@best-val 0.9460 | 1292.1s
+2026-12-05 05:23:57,532 | INFO | Epoch 019/020 | lr 3.42e-05 | loss 0.1992 | val 0.9482 (chance 0.0244) | test@best-val 0.9477 | 1463.3s | saved best
+2026-12-05 05:45:30,579 | INFO | Epoch 020/020 | lr 1.61e-05 | loss 0.1978 | val 0.9481 (chance 0.0244) | test@best-val 0.9477 | 1293.0s
+2026-12-05 05:45:30,582 | INFO | Done. Best val 0.9482 (chance 0.0244) at epoch 19 (test 0.9477). Checkpoint: runs/spec_8_gat_2_2026_12_04_22_14_04/best.pt

@@ -1,0 +1,33 @@
+note: like 7, new models without initial projection, more dropout
+seed: 42
+device: auto
+norm_by_feature: true
+data:
+  root: ./reddit2
+  batch_size: 64
+  num_neighbors:
+  - 32
+  - 16
+  num_workers: 4
+out_dir: ./runs
+model:
+  name: DeepGAT2
+  in_dim_arg: in_size
+  out_dim_arg: out_size
+  kwargs:
+    blocks: 100
+    stream_size: 128
+    h_size: 128
+    heads: 4
+    dropout: 0.4
+optimizer:
+  name: AdamW
+  kwargs:
+    lr: 0.001
+scheduler:
+  name: CosineAnnealingLR
+  kwargs:
+    T_max: 20
+    eta_min: 1.0e-05
+training:
+  num_epochs: 20
