@@ -19,6 +19,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
+import pandas as pd
 
 import torch
 import torch.nn.functional as F
@@ -165,18 +166,22 @@ def train(model, loader, optimizer, device):
 
 @torch.no_grad()
 def evaluate(model, loader, device):
+    """Returns (mean cross-entropy loss, accuracy) over every seed node in `loader`."""
     model.eval()
-    correct, total = 0, 0
+    total_loss, correct, total = 0.0, 0, 0
 
     for batch in loader:
         batch = batch.to(device)
         out = model(batch.x, batch.edge_index)[: batch.batch_size]
+        y = batch.y[: batch.batch_size]
         pred = out.argmax(dim=-1)
 
-        correct += int((pred == batch.y[: batch.batch_size]).sum())
+        # Sum (not mean) so the last, smaller batch is weighted correctly.
+        total_loss += float(F.cross_entropy(out, y, reduction="sum"))
+        correct += int((pred == y).sum())
         total += batch.batch_size
 
-    return correct / total
+    return total_loss / total, correct / total
 
 
 # ---------------------------------------------------------------------------
@@ -191,6 +196,17 @@ def main():
     run_dir = setup_run(cfg, args.config)
     best_path = run_dir / "best.pt"
     logger.info("Run directory: %s", run_dir)
+
+    # metric csv
+    metric_path = run_dir / "metrics.csv"
+    d_metrics = {
+        "epoch": list(),
+        "train_loss": list(),
+        "validation_loss": list(),
+        "test_loss_at_best": list(),
+        "validation_acc": list(),
+        "test_acc_at_best": list()
+    }
 
     seed = cfg.get("seed")
     if seed is not None:
@@ -240,12 +256,12 @@ def main():
     for epoch in range(1, num_epochs + 1):
         start = time.perf_counter()
         loss = train(model, train_loader, optimizer, device)
-        val_acc = evaluate(model, val_loader, device)
+        val_loss, val_acc = evaluate(model, val_loader, device)
 
         improved = val_acc > best_val_acc
         if improved:
             best_val_acc, best_epoch = val_acc, epoch
-            test_acc_at_best_val = evaluate(model, test_loader, device)
+            test_loss_at_best, test_acc_at_best_val = evaluate(model, test_loader, device)
             save_checkpoint(
                 model,
                 best_path,
@@ -265,17 +281,27 @@ def main():
                 scheduler.step()
 
         logger.info(
-            "Epoch %03d/%03d | lr %.2e | loss %.4f | val %.4f (chance %.4f) | test@best-val %.4f | %.1fs%s",
+            "Epoch %03d/%03d | lr %.2e | train loss %.4f | val loss %.4f | val acc %.4f (chance %.4f) | test@best-val %.4f | %.1fs%s",
             epoch,
             num_epochs,
             lr,
             loss,
+            val_loss,
             val_acc,
             chance_acc,
             test_acc_at_best_val,
             time.perf_counter() - start,
             " | saved best" if improved else "",
         )
+
+        # save metrics
+        d_metrics["epoch"].append(epoch)
+        d_metrics["train_loss"].append(loss)
+        d_metrics["validation_loss"].append(val_loss)
+        d_metrics["test_loss_at_best"].append(test_loss_at_best)
+        d_metrics["validation_acc"].append(val_acc)
+        d_metrics["test_acc_at_best"].append(test_acc_at_best_val)
+        pd.DataFrame(d_metrics).to_csv(metric_path, index=False)
 
     logger.info(
         "Done. Best val %.4f (chance %.4f) at epoch %d (test %.4f). Checkpoint: %s",
