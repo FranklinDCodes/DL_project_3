@@ -18,4 +18,4 @@ url = "https://download.pytorch.org/whl/cu118"
 explicit = true
 
 [tool.uv]
-find-links = ["https://data.dgl.ai/wheels/torch-2.4/cu118/repo.html"]
+find-links = ["https://s3.us-west-2.amazonaws.com/dgl-data/wheels/torch-2.4/cu118/repo.html"]
