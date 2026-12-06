@@ -1,3 +1,4 @@
 reddit2/*
 **__pycache__/**
-.vscode/*
+.vscode/*miniforge3/
+miniforge3/*
