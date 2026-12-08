@@ -9,7 +9,7 @@
 #SBATCH --output=logs/out.log
 #SBATCH --error=logs/out.log
 
-source ../dl_env/bin/activate
+source ../gnn_env/bin/activate
 
 python -u src/main.py --config $1 2>&1 | while IFS= read -r line; do
     echo "[$(date '+%Y-%m-%d %H:%M:%S')] $line"
