@@ -13,6 +13,15 @@ Each run writes to <output.dir>/<run_name>/:
     config.yaml  the exact config used
     metrics.csv  per-epoch losses and accuracies
     best.pt      checkpoint from the epoch with the best validation accuracy
+    best_lora.pt (LoRA runs only) just the trainable LoRA weights from the same epoch
+
+LoRA
+----
+Set the `lora` section of the config to fine-tune with LoRA (see lora.py); set `lora: null`
+for full fine-tuning. With LoRA, the original weights are frozen and only the low-rank
+adapters (plus anything matching `train_also`) are trained. best.pt then holds the full
+state_dict with LoRA-wrapped layer names (e.g. `...q_proj.base.weight`), so to reload it,
+build the model, call add_lora() with the same settings, then load_state_dict().
 
 How context (C) and query (Q) nodes are chosen
 ----------------------------------------------
@@ -53,6 +62,8 @@ import yaml
 from graphpfn import GraphPFN
 from torch_geometric.datasets import Reddit2
 from torch_geometric.loader import NeighborLoader
+
+from lora import add_lora, check_lora_grads, count_params, list_linear_layers, lora_state_dict
 
 REQUIRED = "???"
 logger = logging.getLogger("train")
@@ -136,9 +147,41 @@ def build_model(cfg: Dict[str, Any], in_dim: int, out_dim: int, device: torch.de
 
 
 def build_optimizer(cfg: Dict[str, Any], model: torch.nn.Module) -> torch.optim.Optimizer:
+    """Only trainable parameters, so frozen weights under LoRA get no optimizer state."""
     o = cfg["optimizer"]
     cls = getattr(torch.optim, o["name"])
-    return cls(model.parameters(), **(o.get("kwargs") or {}))
+    params = [p for p in model.parameters() if p.requires_grad]
+    return cls(params, **(o.get("kwargs") or {}))
+
+
+def apply_lora(cfg: Dict[str, Any], model: torch.nn.Module) -> bool:
+    """Wrap the model's nn.Linear layers per the `lora` config section. Returns True if applied."""
+    lc = cfg.get("lora")
+    if not lc:
+        logger.info("LoRA: off (full fine-tuning)")
+        return False
+
+    all_linear = list_linear_layers(model)
+    total_before, _ = count_params(model)
+    wrapped = add_lora(
+        model,
+        targets=lc["targets"],
+        rank=lc["rank"],
+        alpha=lc["alpha"],
+        dropout=lc.get("dropout", 0.0),
+        train_also=lc.get("train_also"),
+    )
+    trainable, total = count_params(model)
+
+    logger.info("LoRA: model has %d nn.Linear layers; %d match targets=%r and were wrapped",
+                len(all_linear), len(wrapped), lc["targets"])
+    for name in wrapped:
+        logger.info("LoRA:   wrapped %s", name)
+    logger.info("LoRA: rank %d | alpha %s | dropout %s | train_also %r",
+                lc["rank"], lc["alpha"], lc.get("dropout", 0.0), lc.get("train_also"))
+    logger.info("LoRA: trainable params %d of %d (%.3f%%), down from %d before LoRA",
+                trainable, total, 100 * trainable / total, total_before)
+    return True
 
 
 def build_scheduler(cfg: Dict[str, Any], optimizer: torch.optim.Optimizer):
@@ -214,7 +257,7 @@ def pfn_forward(model, batch, context, device):
 # ---------------------------------------------------------------------------
 # Train / eval
 # ---------------------------------------------------------------------------
-def train(model, loader, optimizer, device, context_frac, gen, amp):
+def train(model, loader, optimizer, device, context_frac, gen, amp, check_lora=False):
     model.train()
     total_loss, total_examples = 0.0, 0
 
@@ -244,6 +287,24 @@ def train(model, loader, optimizer, device, context_frac, gen, amp):
         loss = F.nll_loss(log_probs[query], batch.y[query])
 
         loss.backward()
+
+        # Once, after the first backward pass: LoRA layers that got no gradient are never
+        # called as modules by the model's forward, so LoRA does nothing there.
+        if check_lora:
+            check_lora = False
+            missed = check_lora_grads(model)
+            n_lora = sum(1 for m in model.modules() if type(m).__name__ == "LoRALinear")
+            if missed and len(missed) == n_lora:
+                raise RuntimeError(
+                    f"None of the {n_lora} LoRA-wrapped layers received a gradient, so LoRA has "
+                    "no effect. The model bypasses these modules; choose different `lora.targets`."
+                )
+            if missed:
+                logger.warning("LoRA: %d of %d wrapped layers got no gradient (no effect): %s",
+                               len(missed), n_lora, missed)
+            else:
+                logger.info("LoRA: all %d wrapped layers received gradients", n_lora)
+
         optimizer.step()
 
         n_query = int(query.sum())
@@ -364,6 +425,7 @@ def main():
     train_loader, val_loader, test_loader = build_loaders(data, cfg)
 
     model = build_model(cfg, in_dim=data.x.size(1), out_dim=num_classes, device=device).to(device)
+    use_lora = apply_lora(cfg, model)  # after .to(device), so the adapters are created on it
     optimizer = build_optimizer(cfg, model)
     scheduler = build_scheduler(cfg, optimizer)
 
@@ -379,7 +441,8 @@ def main():
 
     for epoch in range(1, num_epochs + 1):
         start = time.perf_counter()
-        loss = train(model, train_loader, optimizer, device, context_frac, mask_gen, amp)
+        loss = train(model, train_loader, optimizer, device, context_frac, mask_gen, amp,
+                     check_lora=use_lora and epoch == 1)
         val_loss, val_acc = evaluate(model, val_loader, device, num_classes, amp)
 
         improved = val_acc > best_val_acc
@@ -394,6 +457,12 @@ def main():
                 test_acc=test_acc_at_best_val,
                 config=cfg,
             )
+            if use_lora:
+                torch.save(
+                    {"lora_state_dict": lora_state_dict(model), "epoch": epoch,
+                     "val_acc": val_acc, "test_acc": test_acc_at_best_val, "config": cfg},
+                    run_dir / "best_lora.pt",
+                )
 
         lr = optimizer.param_groups[0]["lr"]  # lr used during this epoch
 

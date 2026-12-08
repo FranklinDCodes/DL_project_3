@@ -1,0 +1,41 @@
+out_dir: runs
+seed: 0
+device: auto
+amp: true                # bfloat16 autocast; GraphPFN is memory-heavy
+norm_by_feature: false    # standardize with training-node statistics
+
+data:
+  root: data/Reddit2
+  num_neighbors: [8, 1]
+  batch_size: 16
+  num_workers: 2
+  pca_dim: 64            # null keeps all 602 features
+
+model:
+  checkpoint: null       # null = graphpfn's default pretrained checkpoint
+  n_members: 5           # ensemble members per forward pass
+
+context_fraction: null   # null = |train| / (|train| + |test|)
+
+optimizer:
+  name: AdamW
+  kwargs:
+    lr: 0.0003
+    weight_decay: 0.1
+
+scheduler:
+  name: CosineAnnealingLR
+  kwargs:
+    T_max: 10
+    eta_min: 1.0e-05
+
+training:
+  num_epochs: 10
+
+lora:
+  targets: ???           # regex over nn.Linear names; `python lora.py` lists them
+  rank: 8
+  alpha: 16              # update is scaled by alpha / rank
+  dropout: 0.0
+  train_also: null       # optional regex of parameter names to keep trainable too
+
