@@ -1,0 +1,8 @@
+2026-12-07 18:16:42,515 | INFO | Run directory: runs/gen_0_baseline_2026_12_07_18_16_42
+2026-12-07 18:16:44,742 | INFO | PCA: 602 -> 64 features
+2026-12-07 18:16:44,743 | INFO | Dataset info: Data(x=[232965, 64], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-07 18:16:44,744 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-07 18:16:44,749 | INFO | Context fraction: 0.7356 (= 153932 train / (153932 train + 55334 test))
+2026-12-07 18:16:50,715 | INFO | Device: cuda | model: GraphPFN | trainable params: 20090701 | amp: True
+2026-12-07 18:16:50,715 | WARNING | Model has no save() method; checkpoints will hold the state_dict only.
+2026-12-07 18:16:53,504 | INFO | GraphPFN forward() output looks like logits

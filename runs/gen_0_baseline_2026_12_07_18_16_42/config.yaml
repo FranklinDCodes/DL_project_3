@@ -1,0 +1,29 @@
+out_dir: runs
+seed: 0
+device: auto
+amp: true
+norm_by_feature: false
+data:
+  root: data/Reddit2
+  num_neighbors:
+  - 8
+  - 1
+  batch_size: 16
+  num_workers: 2
+  pca_dim: 64
+model:
+  checkpoint: null
+  n_members: 5
+context_fraction: null
+optimizer:
+  name: AdamW
+  kwargs:
+    lr: 0.0003
+    weight_decay: 0.1
+scheduler:
+  name: CosineAnnealingLR
+  kwargs:
+    T_max: 10
+    eta_min: 1.0e-05
+training:
+  num_epochs: 10

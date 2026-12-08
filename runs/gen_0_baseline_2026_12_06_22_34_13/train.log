@@ -1,0 +1,13 @@
+2026-12-06 22:34:13,784 | INFO | Run directory: runs/gen_0_baseline_2026_12_06_22_34_13
+2026-12-06 22:34:16,153 | INFO | PCA: 602 -> 64 features
+2026-12-06 22:34:16,158 | INFO | Dataset info: Data(x=[232965, 64], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-06 22:34:16,164 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-06 22:34:16,165 | INFO | Context fraction: 0.7356 (= 153932 train / (153932 train + 55334 test))
+2026-12-06 22:34:22,608 | INFO | Device: cuda | model: GraphPFN | trainable params: 20090701 | amp: True
+2026-12-06 22:34:22,609 | WARNING | Model has no save() method; checkpoints will hold the state_dict only.
+2026-12-06 22:34:25,486 | INFO | GraphPFN forward() output looks like logits
+2026-12-07 01:08:25,010 | INFO | Epoch 001/010 | lr 3.00e-04 | train loss 0.7109 | val loss 0.7719 | val acc 0.8351 (chance 0.0244) | test@best-val 0.8380 | 9242.4s | saved best
+2026-12-07 03:27:51,518 | INFO | Epoch 002/010 | lr 2.93e-04 | train loss 0.6158 | val loss 0.8040 | val acc 0.8331 (chance 0.0244) | test@best-val 0.8380 | 8366.5s
+2026-12-07 05:57:20,081 | INFO | Epoch 003/010 | lr 2.72e-04 | train loss 0.5845 | val loss 0.6245 | val acc 0.8696 (chance 0.0244) | test@best-val 0.8675 | 8968.6s | saved best
+2026-12-07 08:16:02,652 | INFO | Epoch 004/010 | lr 2.40e-04 | train loss 0.5632 | val loss 0.6165 | val acc 0.8743 (chance 0.0244) | test@best-val 0.8764 | 8322.6s | saved best
+2026-12-07 11:49:07,847 | INFO | Epoch 005/010 | lr 2.00e-04 | train loss 0.5297 | val loss 0.5492 | val acc 0.8864 (chance 0.0244) | test@best-val 0.8862 | 12785.2s | saved best

@@ -10,3 +10,6 @@ https://medium.com/@farzad.karami/understanding-graph-attention-networks-a-pract
 
 Foundation comparison paper
 chrome-extension://oemmndcbldboiebfnladdacbdfmadadm/https://arxiv.org/pdf/2606.24509
+
+Foundation paper
+https://arxiv.org/pdf/2509.21489

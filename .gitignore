@@ -2,3 +2,4 @@ reddit2/*
 **__pycache__/**
 .vscode/*miniforge3/
 miniforge3/*
+data/*
