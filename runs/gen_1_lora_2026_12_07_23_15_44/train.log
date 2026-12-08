@@ -38,3 +38,4 @@
 2026-12-08 04:25:09,444 | INFO | Epoch 002/010 | lr 2.93e-04 | train loss 0.5513 | val loss 0.5476 | val acc 0.8878 (chance 0.0244) | test@best-val 0.8876 | 9478.4s | saved best
 2026-12-08 07:03:35,317 | INFO | Epoch 003/010 | lr 2.72e-04 | train loss 0.5307 | val loss 0.5203 | val acc 0.8943 (chance 0.0244) | test@best-val 0.8943 | 9505.9s | saved best
 2026-12-08 09:20:02,516 | INFO | Epoch 004/010 | lr 2.40e-04 | train loss 0.5313 | val loss 0.5178 | val acc 0.8927 (chance 0.0244) | test@best-val 0.8943 | 8187.2s
+2026-12-08 11:59:44,802 | INFO | Epoch 005/010 | lr 2.00e-04 | train loss 0.5158 | val loss 0.5027 | val acc 0.8960 (chance 0.0244) | test@best-val 0.8945 | 9582.3s | saved best
