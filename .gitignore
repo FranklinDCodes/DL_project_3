@@ -3,3 +3,5 @@ reddit2/*
 .vscode/*miniforge3/
 miniforge3/*
 data/*
+logs/*
+.vscode/*
