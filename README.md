@@ -1,5 +1,9 @@
 ## Recreation
 
+*Install*
+
+pip install git+https://github.com/FranklinDCodes/DL_project_3.git
+
 *Specialist*
 
 To run the specialist, setup the python env in the level above the repo by running `env_management/setup_venv.sh`. Then the model can be trained on the cluster with `sbatch exe/run.sh configs/specialist/spec_9_lower_lr.yaml`. I didn't get a good chance to really tests this script but it should work.
