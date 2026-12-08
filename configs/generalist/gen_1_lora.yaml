@@ -33,9 +33,8 @@ training:
   num_epochs: 10
 
 lora:
-  targets: ???           # regex over nn.Linear names; `python lora.py` lists them
+  targets: "conv"           # regex over nn.Linear names; `python lora.py` lists them
   rank: 8
   alpha: 16              # update is scaled by alpha / rank
   dropout: 0.0
   train_also: null       # optional regex of parameter names to keep trainable too
-

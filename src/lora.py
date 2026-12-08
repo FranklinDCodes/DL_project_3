@@ -120,7 +120,7 @@ def lora_state_dict(model: nn.Module) -> Dict[str, torch.Tensor]:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="List GraphPFN's nn.Linear layers")
     ap.add_argument("--n-features", type=int, default=64)
-    ap.add_argument("--n-classes", type=int, default=41)
+    ap.add_argument("--n-classes", type=int, default=4)
     args = ap.parse_args()
 
     from graphpfn import GraphPFN

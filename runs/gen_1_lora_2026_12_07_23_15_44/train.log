@@ -1,0 +1,40 @@
+2026-12-07 23:15:44,659 | INFO | Run directory: runs/gen_1_lora_2026_12_07_23_15_44
+2026-12-07 23:15:47,112 | INFO | PCA: 602 -> 64 features
+2026-12-07 23:15:47,112 | INFO | Dataset info: Data(x=[232965, 64], edge_index=[2, 23213838], y=[232965], train_mask=[232965], val_mask=[232965], test_mask=[232965])
+2026-12-07 23:15:47,119 | INFO | Classes: 41 | random-chance accuracy: 0.0244
+2026-12-07 23:15:47,120 | INFO | Context fraction: 0.7356 (= 153932 train / (153932 train + 55334 test))
+2026-12-07 23:15:52,025 | INFO | LoRA: model has 132 nn.Linear layers; 24 match targets='conv' and were wrapped
+2026-12-07 23:15:52,025 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.0.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.0.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.1.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.1.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.2.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.2.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.3.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.3.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.4.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.4.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.5.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.5.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.6.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.6.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.7.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.7.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.8.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.8.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.9.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.9.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.10.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.10.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.11.conv.base.attn_qkv_linear
+2026-12-07 23:15:52,026 | INFO | LoRA:   wrapped base.tfm.module.transformer_encoder.layers.11.conv.base.output_linear
+2026-12-07 23:15:52,026 | INFO | LoRA: rank 8 | alpha 16 | dropout 0.0 | train_also None
+2026-12-07 23:15:52,026 | INFO | LoRA: trainable params 110592 of 20201293 (0.547%), down from 20090701 before LoRA
+2026-12-07 23:15:52,029 | INFO | Device: cuda | model: GraphPFN | trainable params: 110592 | amp: True
+2026-12-07 23:15:52,029 | WARNING | Model has no save() method; checkpoints will hold the state_dict only.
+2026-12-07 23:15:54,359 | INFO | GraphPFN forward() output looks like logits
+2026-12-07 23:15:54,797 | INFO | LoRA: all 24 wrapped layers received gradients
+2026-12-08 01:47:10,994 | INFO | Epoch 001/010 | lr 3.00e-04 | train loss 0.6728 | val loss 0.6735 | val acc 0.8692 (chance 0.0244) | test@best-val 0.8737 | 9079.0s | saved best
+2026-12-08 04:25:09,444 | INFO | Epoch 002/010 | lr 2.93e-04 | train loss 0.5513 | val loss 0.5476 | val acc 0.8878 (chance 0.0244) | test@best-val 0.8876 | 9478.4s | saved best
+2026-12-08 07:03:35,317 | INFO | Epoch 003/010 | lr 2.72e-04 | train loss 0.5307 | val loss 0.5203 | val acc 0.8943 (chance 0.0244) | test@best-val 0.8943 | 9505.9s | saved best
+2026-12-08 09:20:02,516 | INFO | Epoch 004/010 | lr 2.40e-04 | train loss 0.5313 | val loss 0.5178 | val acc 0.8927 (chance 0.0244) | test@best-val 0.8943 | 8187.2s
